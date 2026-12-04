@@ -1,0 +1,30 @@
+[
+  {
+    "id": "arborvitae",
+    "name": "Tuya",
+    "category": "Ignabargli daraxtlar",
+    "description": "Yil bo‘yi yashil turadigan manzarali o‘simlik. Tirik devor yoki yakka ekish uchun mos.",
+    "image": "assets/img/conifers-up.jpg"
+  },
+  {
+    "id": "rose",
+    "name": "Bog‘ atirguli",
+    "category": "Gullar",
+    "description": "Gulzor va bog‘ yo‘laklarini bezash uchun atirgul. Quyoshli joyda yaxshi rivojlanadi.",
+    "image": "assets/img/rose-red.jpg"
+  },
+  {
+    "id": "shade-tree",
+    "name": "Manzarali daraxt ko‘chati",
+    "category": "Bargli daraxtlar",
+    "description": "Bog‘, hovli va obodonlashtirish loyihalarida ekish uchun manzarali ko‘chat.",
+    "image": "assets/img/big-trees.jpg"
+  },
+  {
+    "id": "tropical",
+    "name": "Tropik xona o‘simliklari",
+    "category": "Xona o‘simliklari",
+    "description": "Yorug‘ xona va qishki bog‘lar uchun dekorativ yashil o‘simliklar.",
+    "image": "assets/img/tropical.jpg"
+  }
+]

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KO‘CHATCHI — Botanic Park · Friend of Nature</title>
+  <meta name="description" content="Kochat Chi — 2008-yildan beri Yevropa seleksiyasidagi ko‘chatlar, archalar, manzarali o‘simliklar importi va atirgul eksporti. Botanic Park, Toshkent.">
+  <meta name="theme-color" content="#0F3B2D">
+  <meta property="og:title" content="KO‘CHATCHI — Botanic Park">
+  <meta property="og:description" content="Friend of Nature. Ko‘chatlar, archalar, landshaft loyihalari, atirgul eksporti.">
+  <meta property="og:image" content="assets/img/botanic-gate.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <script>try{if(!localStorage.getItem("kc-office"))document.body.classList.add("office-selecting")}catch{document.body.classList.add("office-selecting")}</script>
+
+  <!-- SVG sprite: brand mark -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="leaf" d="M32 5C40.5 15 40.5 29 32 39.5C23.5 29 23.5 15 32 5Z"/>
+        <path class="leaf" d="M34.5 39C37 27.5 46 20.5 58 20.5C56.5 31.5 47.5 39 34.5 39Z"/>
+        <path class="leaf" d="M29.5 39C27 27.5 18 20.5 6 20.5C7.5 31.5 16.5 39 29.5 39Z"/>
+        <path class="leaf" d="M34.5 44C40 37.5 50 36.5 57 41C51 47.5 42 48.5 34.5 44Z"/>
+        <path class="leaf" d="M29.5 44C24 37.5 14 36.5 7 41C13 47.5 22 48.5 29.5 44Z"/>
+        <path class="vein" d="M32 12V39M36.5 37L52 24.5M27.5 37L12 24.5M37 43.5L52 41.2M27 43.5L12 41.2M32 40V59"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <section class="office-picker" id="office-picker" hidden role="dialog" aria-modal="true" aria-labelledby="office-picker-title">
+    <div class="office-picker__panel">
+      <button class="office-picker__close" id="office-picker-close" type="button" aria-label="Yopish" hidden>×</button>
+      <a href="#top" class="office-picker__brand"><svg><use href="#mark"/></svg><span>KO‘CHATCHI<small>Botanic Park</small></span></a>
+      <p class="office-picker__eyebrow" data-office-copy="eyebrow">Sizga qulay filial</p>
+      <h1 id="office-picker-title" data-office-copy="title">Qaysi manzil sizga qulay?</h1>
+      <p class="office-picker__intro" data-office-copy="intro">Tanlangan filial tilida ma’lumot va aloqa raqamlarini ko‘ring.</p>
+      <div class="office-picker__options" id="office-options"></div>
+    </div>
+  </section>
+
+  <!-- Cursor -->
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="#top" class="brand" aria-label="KO‘CHATCHI">
+      <svg class="brand__mark"><use href="#mark"/></svg>
+      <span class="brand__text"><b>KO‘CHATCHI</b><small>Botanic Park</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about" data-i18n="nav.about"></a>
+      <details class="nav-popup" data-menu="directions"><summary data-i18n="nav.directions"></summary><div class="nav-popup__items"></div></details>
+      <a href="#catalog" data-i18n="nav.catalog"></a>
+      <a href="#landscape" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="#geo" data-i18n="nav.geo"></a>
+      <a href="#production" data-i18n="nav.production"></a>
+      <a href="#offices" data-i18n="nav.offices"></a>
+      <details class="nav-popup" data-menu="contact"><summary data-i18n="nav.contact"></summary><div class="nav-popup__items"></div></details>
+    </nav>
+    <div class="header__right">
+      <a class="header__catalog" href="#catalog"><span data-i18n="nav.catalog">Katalog</span></a>
+      <button class="header__office" id="office-select" type="button"><span data-office-copy="change">Manzilni tanlash</span><b id="office-current"></b></button>
+      <div class="lang" data-lang-switch>
+        <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="lang__cur">UZ</span><i></i></button>
+        <ul class="lang__list" role="menu">
+          <li><button type="button" data-lang="uz">O‘zbekcha</button></li>
+          <li><button type="button" data-lang="ru">Русский</button></li>
+          <li><button type="button" data-lang="tr">Türkçe</button></li>
+          <li><button type="button" data-lang="en">English</button></li>
+          <li><button type="button" data-lang="de">Deutsch</button></li>
+        </ul>
+      </div>
+      <a class="btn btn--pill btn--light header__call" href="#contact" data-magnetic><span data-i18n="cta.call"></span></a>
+      <button class="burger" type="button" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mmenu">
+    <nav class="mmenu__nav">
+      <a class="mmenu__catalog" href="#catalog" data-i18n="nav.catalog">Katalog</a>
+      <a href="#landscape" data-i18n="nav.portfolio">Portfolio</a>
+      <button type="button" class="mmenu__office" data-office-open><span data-office-copy="change">Manzilni tanlash</span><b id="office-current-mobile"></b></button>
+      <a href="#about" data-i18n="nav.about"></a>
+      <details class="nav-popup" data-menu="directions"><summary data-i18n="nav.directions"></summary><div class="nav-popup__items"></div></details>
+      <a href="#geo" data-i18n="nav.geo"></a>
+      <a href="#production" data-i18n="nav.production"></a>
+      <a href="#offices" data-i18n="nav.offices"></a>
+      <details class="nav-popup" data-menu="contact"><summary data-i18n="nav.contact"></summary><div class="nav-popup__items"></div></details>
+    </nav>
+    <div class="mmenu__foot">
+      <a class="mmenu__contact" href="#contact" data-i18n="cta.call">Qo‘ng‘iroq qilish</a>
+      <div id="mmenu-office-phones"></div>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__media">
+        <img src="assets/img/botanic-gate.jpg" alt="KO‘CHATCHI Botanic Park" class="hero__img">
+        <div class="hero__shade"></div>
+      </div>
+      <canvas class="hero__leaves" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <p class="eyebrow hero__eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow"></span></p>
+        <h1 class="hero__title">
+          <span class="line"><span class="line__in" data-i18n="hero.l1" data-chars></span></span>
+          <span class="line"><em class="line__in" data-i18n="hero.l2" data-chars></em></span>
+        </h1>
+        <p class="hero__sub" data-i18n="hero.sub"></p>
+        <div class="hero__btns">
+          <a class="btn btn--gold hero__catalog" href="#catalog"><span data-i18n="nav.catalog">Katalog</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#directions" class="btn btn--ghost" data-magnetic><span data-i18n="hero.btn1"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#production" class="btn btn--ghost" data-magnetic><span data-i18n="hero.btn2"></span></a>
+        </div>
+      </div>
+      <div class="hero__scroll"><span data-i18n="hero.scroll"></span><i></i></div>
+      <div class="hero__badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">FRIEND OF NATURE · SINCE 2008 · KO‘CHATCHI · </textPath></text></svg>
+        <svg class="hero__badge-mark"><use href="#mark"/></svg>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span data-i18n="mq.1"></span><svg><use href="#mark"/></svg>
+          <span data-i18n="mq.2"></span><svg><use href="#mark"/></svg>
+          <span data-i18n="mq.3"></span><svg><use href="#mark"/></svg>
+          <span data-i18n="mq.4"></span><svg><use href="#mark"/></svg>
+          <span data-i18n="mq.5"></span><svg><use href="#mark"/></svg>
+          <span data-i18n="mq.6"></span><svg><use href="#mark"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="sec-head">
+          <p class="label" data-i18n="about.label"></p>
+          <h2 class="h2" data-i18n="about.title" data-split></h2>
+        </div>
+        <p class="about__statement" data-i18n="about.statement" data-statement></p>
+
+        <div class="about__grid">
+          <div class="about__media">
+            <figure class="img-reveal about__img-1" data-speed="-0.08"><img src="assets/img/forest-path.jpg" alt=""></figure>
+            <figure class="img-reveal about__img-2" data-speed="0.12"><img src="assets/img/seedlings.jpg" alt=""></figure>
+            <div class="about__year" data-speed="0.25">2008</div>
+          </div>
+          <div class="about__text">
+            <p class="fade-up" data-i18n="about.p1"></p>
+            <p class="fade-up" data-i18n="about.p2"></p>
+            <blockquote class="about__quote fade-up">
+              <svg class="about__quote-mark"><use href="#mark"/></svg>
+              <span data-i18n="about.quote"></span>
+            </blockquote>
+            <div class="about__team fade-up">
+              <img src="assets/img/team.jpg" alt="">
+              <span data-i18n="about.team"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b data-count="2008" data-from="1950">2008</b><span data-i18n="stats.founded"></span></div>
+          <div class="stat"><b><i data-count="18">18</i>+</b><span data-i18n="stats.years"></span></div>
+          <div class="stat"><b data-count="4">4</b><span data-i18n="stats.countries"></span></div>
+          <div class="stat"><b data-count="2">2</b><span data-i18n="stats.sites"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARALLAX BAND -->
+    <section class="band" aria-hidden="true">
+      <div class="band__media"><img src="assets/img/conifers-up.jpg" alt=""></div>
+      <div class="band__text"><span>Friend</span><em>of</em><span>Nature</span></div>
+    </section>
+
+    <!-- DIRECTIONS (horizontal scroll) -->
+    <section class="dirs" id="directions">
+      <div class="dirs__pin">
+        <div class="dirs__head container">
+          <div>
+            <p class="label label--light" data-i18n="dir.label"></p>
+            <h2 class="h2 h2--light" data-i18n="dir.title" data-split></h2>
+          </div>
+          <div class="dirs__tools"><p class="dirs__intro" data-i18n="dir.intro"></p><span class="dirs__arrows"><button type="button" aria-label="Previous">‹</button><button type="button" aria-label="Next">›</button></span></div>
+        </div>
+        <div class="dirs__track">
+          <a class="dcard" data-direction="1" href="#catalog"><div class="dcard__img"><img src="assets/img/tree.jpg" alt=""></div><div class="dcard__body"><span class="dcard__n">01</span><h3 data-i18n="dir.1.t"></h3><p data-i18n="dir.1.d"></p><span class="dcard__more"></span></div></a>
+          <a class="dcard" data-direction="2" href="#catalog"><div class="dcard__img"><img src="assets/img/forest-mist.jpg" alt=""></div><div class="dcard__body"><span class="dcard__n">02</span><h3 data-i18n="dir.2.t"></h3><p data-i18n="dir.2.d"></p><span class="dcard__more"></span></div></a>
+          <a class="dcard" data-direction="3" href="#catalog"><div class="dcard__img"><img src="assets/img/pots.jpg" alt=""></div><div class="dcard__body"><span class="dcard__n">03</span><h3 data-i18n="dir.3.t"></h3><p data-i18n="dir.3.d"></p><span class="dcard__more"></span></div></a>
+          <a class="dcard" data-direction="4" href="#landscape"><div class="dcard__img"><img src="assets/img/lawn.jpg" alt=""></div><div class="dcard__body"><span class="dcard__n">04</span><h3 data-i18n="dir.4.t"></h3><p data-i18n="dir.4.d"></p><span class="dcard__more"></span></div></a>
+          <a class="dcard" data-direction="5" href="#catalog"><div class="dcard__img"><img src="assets/img/rose-garden.jpg" alt=""></div><div class="dcard__body"><span class="dcard__n">05</span><h3 data-i18n="dir.5.t"></h3><p data-i18n="dir.5.d"></p><span class="dcard__more"></span></div></a>
+          <a class="dcard" data-direction="6" href="#catalog"><div class="dcard__img"><img src="assets/img/planting.jpg" alt=""></div><div class="dcard__body"><span class="dcard__n">06</span><h3 data-i18n="dir.6.t"></h3><p data-i18n="dir.6.d"></p><span class="dcard__more"></span></div></a>
+          <a class="dcard" data-direction="7" href="#catalog"><div class="dcard__img"><img src="assets/img/rose-red.jpg" alt=""></div><div class="dcard__body"><span class="dcard__n">07</span><h3 data-i18n="dir.7.t"></h3><p data-i18n="dir.7.d"></p><span class="dcard__more"></span></div></a>
+        </div>
+        <div class="dirs__progress container"><span class="dirs__bar"><i></i></span><span class="dirs__count"><b>01</b> / 07</span></div>
+      </div>
+    </section>
+
+    <!-- GEOGRAPHY -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="sec-head"><p class="label" data-i18n="nav.catalog"></p><h2 class="h2" data-i18n="catalog.title"></h2></div>
+        <div class="kc-toggle-row"><button class="btn btn--line" type="button" id="catalog-toggle" aria-expanded="false" aria-controls="catalog-controls catalog-grid" disabled>Katalog</button></div>
+        <div class="kc-controls" id="catalog-controls"><label class="kc-category-picker"><span data-catalog-choose></span><select id="catalog-category"><option value=""></option></select></label><input id="catalog-search" type="search" hidden></div>
+        <p id="catalog-status" role="status"></p>
+        <div id="catalog-grid" class="kc-grid"></div>
+      </div>
+      <dialog id="catalog-detail" class="kc-detail"><div class="kc-product-view"><aside class="kc-product-info"><button class="kc-product-back" type="button" data-catalog-back></button><p class="kc-category" data-product-category></p><h2 data-product-name></h2><p data-product-description></p><p data-product-detail></p><strong data-product-price></strong><div class="kc-product-navigation"><button type="button" data-product-previous></button><span data-product-count></span><button type="button" data-product-next></button></div></aside><div class="kc-product-image"><img data-product-image alt=""></div></div></dialog>
+    </section>
+
+    <section class="section portfolio-section" id="landscape"><div class="container"><div class="sec-head"><p class="label" data-office-copy="portfolioLabel">Loyihalar</p><h2 class="h2" id="landscape-title">Portfolio</h2></div><div id="landscape-list" class="kc-grid"></div><div id="landscape-projects"></div></div><dialog class="kc-detail" id="landscape-image"><form method="dialog"><button type="submit">×</button></form><img alt=""></dialog></section>
+    <section class="geo section" id="geo">
+      <div class="container">
+        <div class="sec-head sec-head--center">
+          <p class="label" data-i18n="geo.label"></p>
+          <h2 class="h2" data-i18n="geo.title" data-split></h2>
+        </div>
+        <div class="geo__wrap">
+          <svg class="geo__map" viewBox="0 0 1000 500" role="img" aria-label="Routes">
+            <defs>
+              <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" class="geo__dot"/></pattern>
+              <radialGradient id="fade" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <mask id="m"><rect width="1000" height="500" fill="url(#fade)"/></mask>
+            </defs>
+            <rect width="1000" height="500" fill="url(#dots)" mask="url(#m)"/>
+            <!-- import routes -->
+            <path class="route route--import" d="M209 106 Q520 330 880 246"/>
+            <path class="route route--import" d="M391 260 Q640 370 880 246"/>
+            <!-- export routes -->
+            <path class="route route--export" d="M912 256 Q780 40 529 74"/>
+            <path class="route route--export" d="M912 256 Q520 -110 209 106"/>
+            <path class="route route--export" d="M912 256 Q860 400 726 438"/>
+            <path class="route route--export" d="M912 256 Q650 120 391 260"/>
+            <g class="city" transform="translate(209 106)"><circle r="14" class="pulse"/><circle r="5"/><text x="-14" y="-14" text-anchor="end" data-i18n="geo.c.bre"></text></g>
+            <g class="city" transform="translate(391 260)"><circle r="14" class="pulse"/><circle r="5"/><text x="-14" y="26" text-anchor="end" data-i18n="geo.c.bur"></text></g>
+            <g class="city" transform="translate(529 74)"><circle r="14" class="pulse"/><circle r="5"/><text x="-16" y="-12" text-anchor="end" data-i18n="geo.c.mos"></text></g>
+            <g class="city" transform="translate(726 438)"><circle r="14" class="pulse"/><circle r="5"/><text x="-16" y="6" text-anchor="end" data-i18n="geo.c.asia"></text></g>
+            <g class="city city--home" transform="translate(880 246)"><circle r="20" class="pulse"/><circle r="7"/><text x="-16" y="30" text-anchor="end" data-i18n="geo.c.tas"></text></g>
+            <g class="city city--home" transform="translate(912 256)"><circle r="7"/><text x="14" y="30" text-anchor="start" data-i18n="geo.c.fer"></text></g>
+          </svg>
+          <div class="geo__cards">
+            <div class="gcard fade-up"><span class="gcard__line gcard__line--import"></span><h3 data-i18n="geo.import.t"></h3><p data-i18n="geo.import.d"></p><small data-i18n="geo.legend.import"></small></div>
+            <div class="gcard fade-up"><span class="gcard__line gcard__line--export"></span><h3 data-i18n="geo.export.t"></h3><p data-i18n="geo.export.d"></p><small data-i18n="geo.legend.export"></small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTION -->
+    <section class="prod section" id="production">
+      <div class="container">
+        <div class="sec-head">
+          <p class="label label--light" data-i18n="prod.label"></p>
+          <h2 class="h2 h2--light" data-i18n="prod.title" data-split></h2>
+        </div>
+
+        <article class="site">
+          <figure class="site__img img-reveal"><img src="assets/img/botanic-gate.jpg" alt="KoChatChi Botanic Park" data-cursor="Botanic Park"></figure>
+          <div class="site__body">
+            <span class="site__tag" data-i18n="prod.bp.tag"></span>
+            <h3 class="site__name">KoChatChi<br><em>Botanic Park</em></h3>
+            <p class="site__desc" data-i18n="prod.bp.d"></p>
+            <p class="site__addr"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="prod.bp.addr"></span></p>
+            <div class="site__phones"><a href="tel:+998944155004">+998 94 415 50 04</a><a href="tel:+998931084500">+998 93 108 45 00</a></div>
+            <a class="btn btn--line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bo%27stonliq+Xo%27ja+Toshkent+Chorbog%27+avtoyo%27li" data-magnetic><span data-i18n="prod.map"></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="site site--rev">
+          <figure class="site__img img-reveal"><img src="assets/img/rose-garden.jpg" alt="KoChatChi Fergana Trees" data-cursor="Fergana Trees"></figure>
+          <div class="site__body">
+            <span class="site__tag" data-i18n="prod.ft.tag"></span>
+            <h3 class="site__name">KoChatChi<br><em>Fergana Trees</em></h3>
+            <p class="site__desc" data-i18n="prod.ft.d"></p>
+            <p class="site__addr"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="prod.ft.addr"></span></p>
+            <div class="site__phones"><a href="tel:+998974020779">+998 97 402 07 79</a></div>
+            <a class="btn btn--line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Soyg%27uzar+Quva+Farg%27ona" data-magnetic><span data-i18n="prod.map"></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery section">
+      <div class="container">
+        <div class="sec-head sec-head--center">
+          <p class="label" data-i18n="gal.label"></p>
+          <h2 class="h2" data-i18n="gal.title" data-split></h2>
+        </div>
+      </div>
+      <div class="gallery__cols">
+        <div class="gallery__col" data-col-speed="-14">
+          <img src="assets/img/sprout.jpg" alt=""><img src="assets/img/big-trees.jpg" alt=""><img src="assets/img/bouquet.jpg" alt="">
+        </div>
+        <div class="gallery__col" data-col-speed="12">
+          <img src="assets/img/tropical.jpg" alt=""><img src="assets/img/flowers-red.jpg" alt=""><img src="assets/img/field.jpg" alt="">
+        </div>
+        <div class="gallery__col" data-col-speed="-22">
+          <img src="assets/img/planting.jpg" alt=""><img src="assets/img/forest-path.jpg" alt=""><img src="assets/img/seedlings.jpg" alt="">
+        </div>
+        <div class="gallery__col" data-col-speed="8">
+          <img src="assets/img/rose-red.jpg" alt=""><img src="assets/img/pots.jpg" alt=""><img src="assets/img/forest-mist.jpg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICES -->
+    <section class="offices section" id="offices">
+      <div class="container">
+        <div class="sec-head">
+          <p class="label" data-i18n="off.label"></p>
+          <h2 class="h2" data-office-copy="officeHeading" data-split></h2>
+        </div>
+        <div class="offices__grid" id="office-cards"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+      <div class="cta__media"><img src="assets/img/forest-mist.jpg" alt=""></div>
+      <div class="cta__inner container">
+        <p class="label label--light" data-i18n="cta.label"></p>
+        <h2 class="cta__title" data-i18n="cta.title" data-split></h2>
+        <p class="cta__sub" data-i18n="cta.sub"></p>
+        <div class="cta__phones" id="cta-office-phones"></div>
+        <div class="socials">
+          <a href="https://t.me/KoChatchibogmarkazi" target="_blank" rel="noopener" class="social" data-magnetic>
+            <svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.6 3.4c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3zM9.6 14.6l8.3-7.4-6.6 8.5-.3 3-1.4-4.1z"/></svg>
+            <span><small data-i18n="cta.tg"></small>@KoChatchibogmarkazi</span>
+          </a>
+          <a href="https://t.me/kochat_chi" target="_blank" rel="noopener" class="social" data-magnetic>
+            <svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.6 3.4c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3zM9.6 14.6l8.3-7.4-6.6 8.5-.3 3-1.4-4.1z"/></svg>
+            <span><small data-i18n="cta.tgch"></small>@kochat_chi</span>
+          </a>
+          <a href="https://www.instagram.com/kochat_chi/" target="_blank" rel="noopener" class="social" data-magnetic>
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2"/></svg>
+            <span><small data-i18n="cta.ig"></small>@kochat_chi</span>
+          </a>
+          <a href="https://wa.me/905326020779" class="social" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+          <a href="https://www.facebook.com/share/1AEzKV5v3J/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social" data-fb data-magnetic>
+            <svg viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.2h-2.6C11.6 2.2 10.4 4 10.4 6.6v1.9H8v3.3h2.4V22H14V11.8h2.6l.5-3.3H14z"/></svg>
+            <span><small data-i18n="cta.fb"></small>Kochat Chi</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <svg class="footer__mark"><use href="#mark"/></svg>
+          <p data-i18n="foot.slogan"></p>
+        </div>
+        <div class="footer__cols" id="footer-offices"></div>
+      </div>
+      <div class="footer__word" aria-hidden="true"><span>K</span><span>O</span><span>‘</span><span>C</span><span>H</span><span>A</span><span>T</span><span>C</span><span>H</span><span>I</span></div>
+      <div class="footer__bottom">
+        <span>© <span data-founding-year>2008</span>–<span data-year>2026</span> KO‘CHATCHI. <span data-i18n="foot.rights"></span></span>
+        <a href="#top" class="to-top"><span data-i18n="foot.top"></span> ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/office-config.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="/content.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/offices.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/landscape.js"></script>
+</body>
+</html>

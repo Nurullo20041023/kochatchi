@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uz">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KO‘CHATCHI | Admin panel</title><link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/admin.css"></head>
+<body>
+<header><div><a href="/">KO‘CHATCHI</a><span data-admin-i18n="admin">Admin panel</span></div><nav><select id="admin-lang" aria-label="Til"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option></select><a href="/#catalog" data-admin-i18n="siteView">Saytni ko‘rish</a><button id="logout" hidden data-admin-i18n="logout">Chiqish</button></nav></header>
+<main>
+  <p id="notice" role="status" aria-live="polite" hidden></p><div id="login-layout" class="login-layout" hidden><div class="login-art" aria-hidden="true"><span>Botanic Park</span></div><form id="login" class="panel login">
+    <h1 data-admin-i18n="loginTitle">Admin panelga kirish</h1>
+    <label><span data-admin-i18n="email">Email</span> <input name="email" type="email" autocomplete="username" required></label>
+    <label><span data-admin-i18n="password">Parol</span> <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary" data-admin-i18n="login">Kirish</button>
+  </form></div>
+  <div id="dashboard" hidden>
+    <nav class="tabs" aria-label="Admin bo‘limlari"><button data-view="products" data-admin-i18n="catalog">Katalog</button><button data-view="landscape-admin" data-admin-i18n="projects">Portfolio</button><button data-view="offices-admin" data-admin-i18n="offices">Filiallar</button><button data-view="site" data-admin-i18n="site">Sayt mazmuni</button></nav>
+    <section id="products">
+      <div class="admin-section-heading"><div><p class="admin-eyebrow" data-admin-i18n="catalogAdmin">Katalog boshqaruvi</p><h1 data-admin-i18n="catalog">Katalog</h1><p class="admin-hint" data-admin-i18n="catalogAdminHelp">Mahsulotni saqlang, keyin keraklisini saytga chiqaring.</p></div><button class="primary" id="jump-to-product" type="button" data-admin-i18n="add">Mahsulot qo‘shish</button></div>
+      <div class="admin-summary" aria-label="Katalog holati"><div><strong id="count-products">0</strong><span data-admin-i18n="products">Mahsulotlar</span></div><div><strong id="count-published">0</strong><span data-admin-i18n="published">Saytda ko‘rinadi</span></div><div><strong id="count-drafts">0</strong><span data-admin-i18n="drafts">Qoralamalar</span></div><div><strong id="count-categories">0</strong><span data-admin-i18n="allCategories">Toifalar</span></div></div>
+      <details class="panel category-manager" id="category-manager"><summary><span data-admin-i18n="manageCategories">Toifalarni boshqarish</span><small data-admin-i18n="categoryHelpShort">Yangi toifa qo‘shish yoki nomini o‘zgartirish</small></summary><form id="category-editor"><label><span data-admin-i18n="selectCategory">Mavjud toifani tanlang</span><select id="category-source" aria-label="Toifa"></select></label><label><span data-admin-i18n="categoryName">Yangi toifa nomi</span><input id="category-name" aria-label="Toifa nomi" maxlength="60" required></label><div class="actions"><button class="primary" id="category-save" data-admin-i18n="addCategory">Yangi toifa qo‘shish</button><button type="button" id="category-remove" data-admin-i18n="remove">O‘chirish</button></div></form></details>
+      <div class="columns">
+        <form id="product" class="panel product-editor">
+          <p class="admin-eyebrow" data-admin-i18n="productStep">2-qadam · Mahsulot</p><h2 id="product-title">Mahsulot qo‘shish</h2><p class="admin-hint" data-admin-i18n="productHelp">Mahsulotni saqlang. Yangi mahsulot katalogda ko‘rinmaydi, uni belgilab nashr qiling.</p>
+          <input name="id" type="hidden">
+          <label><span data-admin-i18n="name">Nomi</span> <input name="name" maxlength="100" required></label>
+          <label><span data-admin-i18n="category">Toifa</span> <select name="category" required><option value=""></option></select></label>
+          <label><span data-admin-i18n="description">Tavsif</span> <textarea name="description" rows="3" maxlength="700" required></textarea></label>
+          <label><span data-admin-i18n="detail">Qo‘shimcha ma’lumot</span> <input name="detail" maxlength="120"></label>
+          <label><span data-admin-i18n="price">Narx</span> <input name="price" maxlength="60" placeholder="Masalan, 85 000 so‘m"></label>
+          <label><span data-admin-i18n="image">Rasm</span> <input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"><small data-admin-i18n="imageHelp"></small></label>
+          <img id="preview" alt="Mahsulot rasmi" hidden>
+          <label class="publish-check"><input name="published" type="checkbox"><span><strong data-admin-i18n="showInCatalogue">Sayt katalogida ko‘rsatish</strong><small data-admin-i18n="publishHelp">Belgilanmasa, mahsulot faqat admin panelda qoladi.</small></span></label>
+          <div class="actions"><button class="primary" data-admin-i18n="save">Saqlash</button><button id="new-product" type="button" data-admin-i18n="clear">Formani tozalash</button></div>
+        </form>
+        <div class="panel product-library"><div class="library-heading"><div><h2 data-admin-i18n="products">Mahsulotlar</h2><p class="admin-hint" data-admin-i18n="productListHelp">Qoralama mahsulotlar mijozlarga ko‘rinmaydi. Keraklisini ro‘yxatdan nashr qiling.</p></div></div><div class="product-filters"><input id="product-search" type="search" data-admin-placeholder="productSearch" aria-label="Mahsulot qidirish"><select id="product-category-filter" aria-label="Toifa bo‘yicha saralash"></select><select id="product-status-filter" aria-label="Holati bo‘yicha saralash"></select></div><div id="product-list"></div></div>
+      </div>
+    </section>
+    <section id="landscape-admin" hidden><div class="admin-section-heading"><div><p class="admin-eyebrow">Portfolio</p><h1 data-admin-i18n="projects">Portfolio</h1><p class="admin-hint" data-admin-i18n="portfolioAdminHelp">Loyiha haqida kerakli ma’lumotlarni kiriting. Maydonlar ixtiyoriy.</p></div><button id="new-project" class="primary" type="button" data-admin-i18n="newProject">Yangi loyiha</button></div><div class="panel"><div id="project-admin-list"></div></div><form id="project-admin-form" class="panel"></form></section>
+    <section id="offices-admin" hidden><div class="admin-section-heading"><div><p class="admin-eyebrow" data-admin-i18n="offices">Filiallar</p><h1 data-admin-i18n="officeManagement">Ofis va manzillar</h1><p class="admin-hint" data-admin-i18n="officeAdminHelp">Har bir filial uchun sayt tilini, manzil va telefonlarni sozlang. Bosh ofis tanlansa barcha filiallar ko‘rinadi.</p></div><button id="new-office" class="primary" type="button" data-admin-i18n="newOffice">Yangi filial</button></div><div class="columns office-admin-layout"><div class="panel"><h2 data-admin-i18n="officeList">Filiallar ro‘yxati</h2><div id="office-admin-list"></div></div><form id="office-admin-form" class="panel"></form></div></section>
+    <section id="site" hidden>
+      <div class="admin-section-heading"><div><p class="admin-eyebrow" data-admin-i18n="fullSite">Butun sayt</p><h1 data-admin-i18n="site">Sayt mazmuni</h1><p class="admin-hint" data-admin-i18n="siteAdminHelp">Bosh sahifadan pastki qismigacha matn, rasm, havola va bo‘limlarni shu yerdan boshqaring.</p></div></div>
+      <nav class="site-shortcuts" aria-label="Sayt boshqaruvi"><a href="#site-translations" data-admin-i18n="translations">Matnlar va tarjimalar</a><a href="#site-images" data-admin-i18n="images">Rasmlar</a><a href="#site-links" data-admin-i18n="links">Aloqa va ijtimoiy tarmoqlar</a><a href="#site-sections" data-admin-i18n="sections">Bo‘limlar tartibi va ko‘rinishi</a><a href="#site-settings" data-admin-i18n="settings">Umumiy sozlamalar</a></nav>
+<details class="panel" id="site-settings"><summary data-admin-i18n="settings">Sayt sozlamalari</summary><form id="settings">
+<label><span data-admin-i18n="seo"></span><textarea name="seo" maxlength="320" rows="2"></textarea></label>
+<label><span data-admin-i18n="founding"></span><input type="number" name="founding" min="0" max="9999"></label><label><span data-admin-i18n="years"></span><input type="number" name="years" min="0" max="9999"></label><label><span data-admin-i18n="countries"></span><input type="number" name="countries" min="0" max="9999"></label><label><span data-admin-i18n="sites"></span><input type="number" name="sites" min="0" max="9999"></label>
+<h2 data-admin-i18n="order"></h2><div id="section-order"></div><button class="primary" data-admin-i18n="save">Saqlash</button></form></details>
+      <details class="panel" open id="site-translations"><summary data-admin-i18n="translations">Sayt matnlari va tarjimalari</summary><p class="admin-hint" data-admin-i18n="translationHelp">Saytning yuqorisidan pastigacha bo‘limni tanlang, matnni o‘zgartiring va saqlang.</p><label><span data-admin-i18n="sectionFilter">Sayt bo‘limi</span> <select id="text-section-filter"></select></label>
+        <label><span data-admin-i18n="language">Til</span> <select id="language"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+        <label><span data-admin-i18n="search">Matnni qidirish</span> <input id="text-search" type="search"></label>
+        <form id="translations"><div id="translation-list"></div><button class="primary" data-admin-i18n="saveText">Matnlarni saqlash</button></form>
+      </details>
+      <details class="panel" id="site-images"><summary data-admin-i18n="images">Sayt rasmlari</summary><p class="admin-hint" data-admin-i18n="imageAdminHelp">Rasmni almashtirsangiz, saytdagi tegishli joy ham yangilanadi.</p><div id="images"></div></details>
+      <details class="panel" id="site-links"><summary data-admin-i18n="links">Telefon, ijtimoiy tarmoq va xarita havolalari</summary><p class="admin-hint" data-admin-i18n="linksAdminHelp">WhatsApp, Facebook, telefon va xarita manzillarini tahrirlang.</p><form id="links"><div id="link-list"></div><button class="primary" data-admin-i18n="saveLinks">Havolalarni saqlash</button></form></details>
+      <details class="panel" id="site-sections"><summary data-admin-i18n="sections">Ko‘rinadigan bo‘limlar</summary><p class="admin-hint" data-admin-i18n="sectionAdminHelp">Bo‘limni yashiring yoki sayt sahifasidagi o‘rnini o‘zgartiring.</p><form id="sections"><div id="section-list"></div><button class="primary" data-admin-i18n="saveSections">Bo‘limlarni saqlash</button></form></details>
+    </section>
+  </div>
+</main>
+<script src="/assets/js/i18n.js"></script><script src="/assets/js/office-config.js"></script><script src="/assets/js/admin-schema.js"></script><script src="/assets/js/admin-i18n.js"></script><script src="/assets/js/project-admin.js"></script><script src="/assets/js/office-admin.js"></script><script src="/assets/js/admin.js"></script>
+</body></html>
