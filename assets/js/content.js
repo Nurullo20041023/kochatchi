@@ -27,11 +27,17 @@
   }
 
   const settings = content.translations?.uz || {};
-  const langKeys = ["hero","about","band","directions","catalog","landscape","geo","production","gallery","offices","contact"];
+  const langKeys = ["hero","about","band","directions","catalog","landscape","geo","production","partners","gallery","offices","contact"];
   const getSection = id => document.querySelector(({hero:".hero",band:".band",gallery:".gallery"})[id] || "#" + id);
   if (settings["settings.order"]) {
+    // Saqlangan tartibda yo'q yangi bo'lim (masalan, partners) oxiriga emas, standart o'rniga qo'yiladi (admin.js mergeOrder).
     const ordered = [...new Set(settings["settings.order"].split(",").filter(id => langKeys.includes(id)))];
-    for (const id of [...ordered, ...langKeys.filter(id => !ordered.includes(id))]) {
+    for (const [index,id] of langKeys.entries()) {
+      if (ordered.includes(id)) continue;
+      const previous = langKeys.slice(0,index).reverse().find(item => ordered.includes(item));
+      ordered.splice(previous ? ordered.indexOf(previous) + 1 : 0, 0, id);
+    }
+    for (const id of ordered) {
       const section = getSection(id);
       if (section?.parentElement?.id === "top") section.parentElement.append(section);
     }

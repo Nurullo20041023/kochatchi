@@ -121,7 +121,7 @@
       if (!menuOpen) header.classList.toggle("is-hidden", self.direction === 1 && y > innerHeight * 0.7);
     }
   });
-  ["about", "directions", "catalog", "landscape", "geo", "production", "offices", "contact"].forEach((id) => {
+  ["about", "directions", "catalog", "landscape", "geo", "production", "partners", "offices", "contact"].forEach((id) => {
     const sec = document.getElementById(id);
     if (!sec) return;
     ScrollTrigger.create({

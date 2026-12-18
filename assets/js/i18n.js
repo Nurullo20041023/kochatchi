@@ -86,6 +86,14 @@ window.I18N = {
     "gal.label": "Galereya",
     "gal.title": "Tabiat — bizning ilhomimiz",
 
+    "nav.partners": "Hamkorlar",
+    "partners.label": "Hamkorlar",
+    "partners.title": "Bizning hamkorlarimiz",
+    "partners.intro": "Biz bilan birga ishlaydigan va bizga ishonch bildirgan kompaniyalar.",
+    "partners.more": "Batafsil",
+    "partners.less": "Yopish",
+    "partners.visit": "Saytga o‘tish",
+
     "off.label": "Ofislar",
     "off.title": "Bizning ofislarimiz",
     "off.hq": "Bosh ofis",
@@ -197,6 +205,14 @@ window.I18N = {
 
     "gal.label": "Галерея",
     "gal.title": "Природа — наше вдохновение",
+
+    "nav.partners": "Партнёры",
+    "partners.label": "Партнёры",
+    "partners.title": "Наши партнёры",
+    "partners.intro": "Компании, которые работают вместе с нами и доверяют нам.",
+    "partners.more": "Подробнее",
+    "partners.less": "Свернуть",
+    "partners.visit": "Перейти на сайт",
 
     "off.label": "Офисы",
     "off.title": "Наши офисы",
@@ -310,6 +326,14 @@ window.I18N = {
     "gal.label": "Galeri",
     "gal.title": "Doğa — ilham kaynağımız",
 
+    "nav.partners": "İş ortakları",
+    "partners.label": "İş ortakları",
+    "partners.title": "İş ortaklarımız",
+    "partners.intro": "Bizimle birlikte çalışan ve bize güvenen şirketler.",
+    "partners.more": "Devamı",
+    "partners.less": "Kapat",
+    "partners.visit": "Siteye git",
+
     "off.label": "Ofisler",
     "off.title": "Ofislerimiz",
     "off.hq": "Genel merkez",
@@ -422,6 +446,14 @@ window.I18N = {
     "gal.label": "Gallery",
     "gal.title": "Nature is our inspiration",
 
+    "nav.partners": "Partners",
+    "partners.label": "Partners",
+    "partners.title": "Our partners",
+    "partners.intro": "Companies that work alongside us and trust us.",
+    "partners.more": "Read more",
+    "partners.less": "Show less",
+    "partners.visit": "Visit website",
+
     "off.label": "Offices",
     "off.title": "Our offices",
     "off.hq": "Head office",
@@ -533,6 +565,14 @@ window.I18N = {
 
     "gal.label": "Galerie",
     "gal.title": "Die Natur ist unsere Inspiration",
+
+    "nav.partners": "Partner",
+    "partners.label": "Partner",
+    "partners.title": "Unsere Partner",
+    "partners.intro": "Unternehmen, die mit uns zusammenarbeiten und uns vertrauen.",
+    "partners.more": "Mehr lesen",
+    "partners.less": "Weniger",
+    "partners.visit": "Website besuchen",
 
     "off.label": "Büros",
     "off.title": "Unsere Büros",

@@ -1,0 +1,16 @@
+{
+  "id": "kochatchi", "kind": "project",
+  "name": {"uz": "KO‘CHATCHI", "ru": "KO‘CHATCHI"},
+  "description": {"uz": "Ko‘chatchilik sayti: katalog, portfolio va admin panel", "ru": "Сайт питомника: каталог, портфолио и админ-панель"},
+  "url": "https://kochatchi.com", "domains": ["www.kochatchi.com", "api.kochatchi.com"], "ports": [8005],
+  "units": ["kochatchi-api.service"],
+  "components": [
+    {"id": "kochatchi-website", "kind": "web", "icon": "website", "criticality": "critical", "core": true,
+     "name": {"uz": "Veb-sayt", "ru": "Веб-сайт"}, "description": {"uz": "kochatchi.com", "ru": "kochatchi.com"},
+     "checks": [{"type": "http", "host": "kochatchi.com", "path": "/", "expect": [200], "contains": "id=\"landscape-projects\""}]},
+    {"id": "kochatchi-api", "kind": "api", "icon": "api", "criticality": "critical", "core": true,
+     "name": {"uz": "API", "ru": "API"}, "description": {"uz": "api.kochatchi.com: katalog, kontent va admin panel", "ru": "api.kochatchi.com: каталог, контент и админ-панель"},
+     "checks": [{"type": "http", "host": "api.kochatchi.com", "path": "/health", "expect": [200], "contains": "\"ok\""},
+                {"type": "systemd", "unit": "kochatchi-api.service"}]}
+  ]
+}

@@ -1,0 +1,31 @@
+[Unit]
+Description=KO'CHATCHI API (node server.cjs, 127.0.0.1:8005)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/Project/kochatchi
+# Port qoidasi: /root/.claude/CLAUDE.md (8005). Tashqariga faqat nginx → api.kochatchi.com.
+Environment=HOST=127.0.0.1
+Environment=PORT=8005
+Environment=DATA_FILE=/var/lib/kochatchi/site.json
+Environment=SECURE_COOKIE=1
+Environment=TRUST_PROXY=1
+Environment=CORS_ORIGINS=https://kochatchi.com,https://www.kochatchi.com
+Environment=PUBLIC_URL=https://api.kochatchi.com
+Environment=NODE_ENV=production
+# ADMIN_EMAIL, ADMIN_PASSWORD (namuna: deploy/kochatchi.env.example)
+EnvironmentFile=/etc/kochatchi/kochatchi.env
+ExecStart=/usr/bin/node server.cjs
+Restart=always
+RestartSec=3
+StateDirectory=kochatchi
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

@@ -2,7 +2,7 @@
   const $ = selector => document.querySelector(selector);
   const login = $("#login"), product = $("#product"), dashboard = $("#dashboard");
   const notice = $("#notice"), language = $("#language"), translations = $("#translations");
-  const sectionNames = {hero:"Bosh sahifa",about:"Biz haqimizda",band:"Harakatlanuvchi yozuv",directions:"Yo‘nalishlar",catalog:"Katalog",landscape:"Portfolio",geo:"Geografiya",production:"Ishlab chiqarish",gallery:"Galereya",offices:"Ofislar",contact:"Aloqa"};
+  const sectionNames = {hero:"Bosh sahifa",about:"Biz haqimizda",band:"Harakatlanuvchi yozuv",directions:"Yo‘nalishlar",catalog:"Katalog",landscape:"Portfolio",geo:"Geografiya",production:"Ishlab chiqarish",partners:"Hamkorlar",gallery:"Galereya",offices:"Ofislar",contact:"Aloqa"};
   const catalogue = {uz:["Katalog","O‘simliklar katalogi"],ru:["Каталог","Каталог растений"],tr:["Katalog","Bitki kataloğu"],en:["Catalogue","Plant catalogue"],de:["Katalog","Pflanzenkatalog"]};
   for (const [lang,[label,title]] of Object.entries(catalogue)) {
     Object.assign(I18N[lang], {"nav.catalog":label,"catalog.title":title});
@@ -64,15 +64,15 @@
   const textSections=[
     ["allText",""],["navigationText","nav,cta"],["openingText","preloader,hero,mq"],
     ["aboutGroup","about,stats"],["directionsGroup","dir"],["catalogGroup","catalog"],
-    ["geographyGroup","geo"],["productionGroup","prod"],["galleryGroup","gal"],
+    ["geographyGroup","geo"],["productionGroup","prod"],["partners","partners"],["galleryGroup","gal"],
     ["officesGroup","off"],["footerGroup","foot"]
   ];
   let current, previewUrl;
 
   const interfaceLanguages = ["uz","ru","tr","en","de"];
-  const translationSections = {preloader:"openingText",hero:"openingText",mq:"openingText",about:"aboutGroup",stats:"aboutGroup",dir:"directionsGroup",catalog:"catalogGroup",geo:"geographyGroup",prod:"productionGroup",gal:"galleryGroup",off:"officesGroup",foot:"footerGroup",nav:"navigationText",cta:"navigationText"};
+  const translationSections = {preloader:"openingText",hero:"openingText",mq:"openingText",about:"aboutGroup",stats:"aboutGroup",dir:"directionsGroup",catalog:"catalogGroup",geo:"geographyGroup",prod:"productionGroup",partners:"partners",gal:"galleryGroup",off:"officesGroup",foot:"footerGroup",nav:"navigationText",cta:"navigationText"};
   const translationFields = {
-    label:["Bo‘lim yorlig‘i","Метка раздела","Bölüm etiketi","Section label","Bereichsbezeichnung"],title:["Sarlavha","Заголовок","Başlık","Title","Titel"],intro:["Kirish matni","Вводный текст","Giriş metni","Introduction","Einleitung"],statement:["Asosiy fikr","Основной текст","Ana ifade","Main statement","Kernaussage"],p1:["Matn · 1-qism","Текст · часть 1","Metin · 1. bölüm","Text · part 1","Text · Teil 1"],p2:["Matn · 2-qism","Текст · часть 2","Metin · 2. bölüm","Text · part 2","Text · Teil 2"],quote:["Iqtibos","Цитата","Alıntı","Quote","Zitat"],team:["Jamoa matni","Текст о команде","Ekip metni","Team text","Teamtext"],more:["Qo‘shimcha matn","Дополнительный текст","Ek metin","Additional text","Zusätzlicher Text"],eyebrow:["Kichik sarlavha","Надзаголовок","Üst başlık","Eyebrow","Dachzeile"],sub:["Qisqa izoh","Краткое описание","Kısa açıklama","Short description","Kurzbeschreibung"],btn1:["Birinchi tugma","Первая кнопка","Birinci düğme","First button","Erster Button"],btn2:["Ikkinchi tugma","Вторая кнопка","İkinci düğme","Second button","Zweiter Button"],scroll:["Pastga yo‘naltiruvchi yozuv","Подсказка прокрутки","Kaydırma yönlendirmesi","Scroll prompt","Scroll-Hinweis"],text:["Matn","Текст","Metin","Text","Text"],founded:["Tashkil topgan yil","Год основания","Kuruluş yılı","Founding year","Gründungsjahr"],years:["Tajriba yillari","Лет опыта","Deneyim yılı","Years of experience","Erfahrungsjahre"],countries:["Davlatlar soni","Количество стран","Ülke sayısı","Countries served","Länder"],sites:["Loyihalar soni","Количество проектов","Proje sayısı","Project count","Projekte"],tag:["Joy nomi","Название площадки","Alan adı","Site label","Standortname"],addr:["Manzil","Адрес","Adres","Address","Adresse"],d:["Tavsif","Описание","Açıklama","Description","Beschreibung"],t:["Nomi","Название","Adı","Name","Name"],slogan:["Shior","Слоган","Slogan","Slogan","Slogan"],rights:["Mualliflik yozuvi","Строка авторских прав","Telif satırı","Copyright line","Copyright-Zeile"],top:["Yuqoriga qaytish yozuvi","Текст кнопки наверх","Yukarı çık düğmesi","Back to top label","Nach oben-Text"]
+    label:["Bo‘lim yorlig‘i","Метка раздела","Bölüm etiketi","Section label","Bereichsbezeichnung"],title:["Sarlavha","Заголовок","Başlık","Title","Titel"],intro:["Kirish matni","Вводный текст","Giriş metni","Introduction","Einleitung"],statement:["Asosiy fikr","Основной текст","Ana ifade","Main statement","Kernaussage"],p1:["Matn · 1-qism","Текст · часть 1","Metin · 1. bölüm","Text · part 1","Text · Teil 1"],p2:["Matn · 2-qism","Текст · часть 2","Metin · 2. bölüm","Text · part 2","Text · Teil 2"],quote:["Iqtibos","Цитата","Alıntı","Quote","Zitat"],team:["Jamoa matni","Текст о команде","Ekip metni","Team text","Teamtext"],more:["Qo‘shimcha matn","Дополнительный текст","Ek metin","Additional text","Zusätzlicher Text"],eyebrow:["Kichik sarlavha","Надзаголовок","Üst başlık","Eyebrow","Dachzeile"],sub:["Qisqa izoh","Краткое описание","Kısa açıklama","Short description","Kurzbeschreibung"],btn1:["Birinchi tugma","Первая кнопка","Birinci düğme","First button","Erster Button"],btn2:["Ikkinchi tugma","Вторая кнопка","İkinci düğme","Second button","Zweiter Button"],scroll:["Pastga yo‘naltiruvchi yozuv","Подсказка прокрутки","Kaydırma yönlendirmesi","Scroll prompt","Scroll-Hinweis"],text:["Matn","Текст","Metin","Text","Text"],founded:["Tashkil topgan yil","Год основания","Kuruluş yılı","Founding year","Gründungsjahr"],years:["Tajriba yillari","Лет опыта","Deneyim yılı","Years of experience","Erfahrungsjahre"],countries:["Davlatlar soni","Количество стран","Ülke sayısı","Countries served","Länder"],sites:["Loyihalar soni","Количество проектов","Proje sayısı","Project count","Projekte"],tag:["Joy nomi","Название площадки","Alan adı","Site label","Standortname"],addr:["Manzil","Адрес","Adres","Address","Adresse"],d:["Tavsif","Описание","Açıklama","Description","Beschreibung"],t:["Nomi","Название","Adı","Name","Name"],slogan:["Shior","Слоган","Slogan","Slogan","Slogan"],rights:["Mualliflik yozuvi","Строка авторских прав","Telif satırı","Copyright line","Copyright-Zeile"],top:["Yuqoriga qaytish yozuvi","Текст кнопки наверх","Yukarı çık düğmesi","Back to top label","Nach oben-Text"],visit:["Sayt havolasi yozuvi","Текст ссылки на сайт","Site bağlantısı metni","Website link label","Text des Website-Links"],less:["Yopish tugmasi","Кнопка «Свернуть»","Kapat düğmesi","Show less button","Weniger-Schaltfläche"]
   };
   function translationLabel(key) {
     const languageIndex=interfaceLanguages.indexOf(interfaceLang), parts=key.split("."), group=parts.shift();
@@ -106,6 +106,7 @@
       renderTranslations();
       renderProjectAdmin({current,t,interfaceLanguages,make,label,button,action,picture,saveContent,refresh});
       renderOfficeAdmin({current,t,interfaceLanguages,make,label,button,action,saveContent,refresh});
+      renderPartnerAdmin({current,t,interfaceLanguages,make,label,button,action,picture,saveContent,refresh});
       renderImages();
       for (const [i, label] of $("#section-list").querySelectorAll("label").entries()) {
         label.lastChild.textContent = t(Object.keys(sectionNames)[i]);
@@ -148,7 +149,7 @@
     return node;
   }
   async function api(url, method = "GET", data) {
-    const response = await fetch(url, { method, headers: data == null ? {} : {"Content-Type":"application/json"}, body: data == null ? undefined : JSON.stringify(data) });
+    const response = await fetch((window.KC_API_BASE||"") + url, { method, credentials: "include", headers: data == null ? {} : {"Content-Type":"application/json"}, body: data == null ? undefined : JSON.stringify(data) });
     const result = await response.json();
     if (!response.ok) {
       if (response.status === 401 && url !== "/api/login") loggedOut();
@@ -170,7 +171,7 @@
     login.reset();
   }
   function view(name) {
-    for (const id of ["products","site","landscape-admin","offices-admin"]) $("#" + id).hidden = id !== name;
+    for (const id of ["products","site","landscape-admin","partners-admin","offices-admin"]) $("#" + id).hidden = id !== name;
     for (const item of document.querySelectorAll("[data-view]")) item.setAttribute("aria-pressed", String(item.dataset.view === name));
   }
   function showPreview(src) {
@@ -266,19 +267,19 @@ function categoryControls(){
     }));
     if (!entries.length) $("#product-list").append(make("p",t("empty")));
   }
-  async function picture(file) {
+  async function picture(file, maxSide = 1600, quality = .84) {
     if (!file) return "";
     if (file.size > 30 * 1024 * 1024) throw Error(t("large"));
     let bitmap;
     try { bitmap = await createImageBitmap(file); }
     catch { throw Error(t("format")); }
     try {
-      const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+      const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
       const canvas = make("canvas");
       canvas.width = Math.max(1, Math.round(bitmap.width * scale));
       canvas.height = Math.max(1, Math.round(bitmap.height * scale));
       canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      return canvas.toDataURL("image/webp", .84);
+      return canvas.toDataURL("image/webp", quality);
     } finally { bitmap.close(); }
   }
   function renderTranslations() {
@@ -372,6 +373,7 @@ function categoryControls(){
     renderProducts();
     renderProjectAdmin({current,t,interfaceLanguages,make,label,button,action,picture,saveContent,refresh});
     renderOfficeAdmin({current,t,interfaceLanguages,make,label,button,action,saveContent,refresh});
+    renderPartnerAdmin({current,t,interfaceLanguages,make,label,button,action,picture,saveContent,refresh});
   }
   async function saveContent(payload) {
     await api("/api/admin/content","POST",payload);
@@ -472,11 +474,21 @@ function categoryControls(){
       return row;
     }));
   }
+  // Saqlangan tartibda yo'q yangi bo'lim (masalan, Hamkorlar) oxiriga emas, o'zining standart o'rniga qo'yiladi.
+  function mergeOrder(saved, defaults) {
+    const result = [...new Set(saved.filter(key => defaults.includes(key)))];
+    for (const [index,key] of defaults.entries()) {
+      if (result.includes(key)) continue;
+      const previous = defaults.slice(0,index).reverse().find(item => result.includes(item));
+      result.splice(previous ? result.indexOf(previous) + 1 : 0, 0, key);
+    }
+    return result;
+  }
   function renderSettings() {
     const saved = current.translations.uz || {};
     const keys = Object.keys(sectionNames);
     const custom = (saved["settings.order"] || "").split(",").filter(key => keys.includes(key));
-    sectionOrder = [...new Set([...custom,...keys])];
+    sectionOrder = mergeOrder(custom, keys);
     for (const key of settingKeys) settingsForm.elements[key].value = saved["settings." + key] ?? settingDefaults[key];
     renderOrder();
   }

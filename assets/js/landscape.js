@@ -90,7 +90,7 @@
   });
   addEventListener("kc-language",() => {render();updateMenus()});
   updateMenus();
-  fetch("/api/projects").then(response => {
+  fetch((window.KC_API_BASE||"")+"/api/projects").then(response => {
     if (!response.ok) throw Error(response.status);
     return response.json();
   }).then(data => { projects=data; }).catch(() => {failed=true}).finally(() => {
