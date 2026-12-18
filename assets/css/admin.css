@@ -109,3 +109,27 @@ h1{color:#113b2b;letter-spacing:-.035em}
 @media(max-width:640px){.login-layout{grid-template-columns:1fr;min-height:0}.login-art{min-height:135px;padding:17px}header>div>span{display:none}.admin-section-heading{align-items:start;flex-direction:column}.admin-section-heading>.primary{width:100%}.admin-summary{gap:8px}.admin-summary>div{padding:12px}.category-manager>summary{align-items:start;flex-direction:column}.product-filters{grid-template-columns:1fr}.product-filters input{grid-column:auto}.product-row{grid-template-columns:52px minmax(0,1fr)}.product-row img{grid-column:1;grid-row:1;width:52px;height:52px}.product-row>div:not(.product-actions){grid-column:2;grid-row:1}.product-actions{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap}.product-actions button{flex:1 1 105px}.order-row{flex-wrap:wrap}}
 
 .admin-project-gallery{display:flex;flex-wrap:wrap;gap:1rem}#project-admin-form img{display:block;width:110px;height:80px;object-fit:cover}.admin-project-gallery>div{max-width:180px}#project-admin-form details,#project-admin-list>div{margin-block:.75rem}
+/* Hamkorlar */
+.partner-admin-layout{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr)}
+.partner-logo-field{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start;margin:0 0 16px}
+.partner-logo-controls{display:grid;gap:8px;justify-items:start}.partner-logo-controls label{margin:0;width:100%}.partner-logo-controls small{line-height:1.45}
+.partner-logo-preview{width:150px;height:100px;display:grid;place-items:center;overflow:hidden;border:1px dashed #c3d2c5;border-radius:10px;background:#fff repeating-conic-gradient(#f1f4ee 0 25%,#fff 0 50%) 50%/16px 16px}
+.partner-logo-preview img{max-width:86%;max-height:78%;object-fit:contain}
+.partner-monogram{font:600 32px/1 Georgia,serif;color:#154d3a;letter-spacing:.04em}
+.partner-logo-remove{min-height:36px;padding:6px 10px;font-size:.83rem;color:#802e30;background:#fffaf6}
+.partner-descriptions{border:1px solid #dfe6dc;border-radius:10px;padding:12px 14px 4px;margin:0 0 14px;min-width:0}
+.partner-descriptions legend{font-weight:600;padding:0 6px}
+.partner-descriptions .admin-hint{margin:0 0 6px;font-size:.84rem}
+.partner-descriptions details{margin:6px 0 10px}.partner-descriptions summary{font-size:.95rem;min-height:32px}.partner-descriptions textarea{margin-top:6px}
+#partner-admin-form>label small{font-weight:400}
+#partner-admin-form .publish-check{margin-bottom:16px}
+.partner-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 12px;align-items:center;padding:12px 0;border-top:1px solid #e1dacb}
+.partner-row .partner-logo-preview{width:72px;height:52px;border-style:solid}.partner-row .partner-monogram{font-size:19px}
+.partner-row-info{display:grid;gap:2px;justify-items:start;min-width:0}
+.partner-row-link{font-size:.82rem;color:#3d6b55;overflow-wrap:anywhere}
+.partner-row .product-status{margin-top:4px}
+.partner-row-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.partner-row-actions button{flex:1 1 auto;min-height:36px;padding:6px 10px;font-size:.83rem}
+.partner-row-actions button:last-child{color:#802e30;background:#fffaf6}
+@media(max-width:900px){.partner-admin-layout{grid-template-columns:1fr}}
+@media(max-width:480px){.partner-logo-field{grid-template-columns:1fr}}

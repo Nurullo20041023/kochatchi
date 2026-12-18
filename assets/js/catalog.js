@@ -214,7 +214,7 @@
   search.addEventListener("input",render);
   addEventListener("kc-language",render);
   syncCategoryFromHash();
-  fetch("/api/catalog").then(response=>{
+  fetch((window.KC_API_BASE||"")+"/api/catalog").then(response=>{
     if(!response.ok) throw Error(response.status);
     return response.json();
   }).then(data=>{

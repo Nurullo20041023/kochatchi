@@ -11,6 +11,11 @@ const email = process.env.ADMIN_EMAIL || "admin@gmail.com";
 const password = process.env.ADMIN_PASSWORD;
 if (!password) throw new Error("ADMIN_PASSWORD must be set");
 const secureCookie = process.env.SECURE_COOKIE === "1";
+// Production: the static site (kochatchi.com) calls this API on another origin (api.kochatchi.com).
+const corsOrigins = new Set((process.env.CORS_ORIGINS || "").split(",").map(value => value.trim()).filter(Boolean));
+const publicUrl = (process.env.PUBLIC_URL || "").replace(/\/+$/, "");
+const trustProxy = process.env.TRUST_PROXY === "1";
+const mediaUrl = value => publicUrl + value;
 const file = path.resolve(process.env.DATA_FILE || path.join(root, "data", "site.json"));
 const sessions = new Map();
 const attempts = new Map();
@@ -33,6 +38,7 @@ async function start() {
 }
  initialize(state);
   state.projects ??= [];
+  state.partners ??= [];
   if (!state.categoryIds) {
   state.categoryIds = {};
   const initialNames = {trees:"Bargli daraxtlar",fir:"Archalar",ornamental:"Manzarali o‘simliklar",flowers:"Gullar",fruit:"Mevali ko‘chatlar",roses:"Atirgullar"};
@@ -70,7 +76,7 @@ let queue = Promise.resolve();
   const json = (res, status, data, headers) => send(res, status, JSON.stringify(data), { "Content-Type": "application/json; charset=utf-8", ...headers });
   const cookie = (token, age) => "kc_session=" + token + "; Path=/; HttpOnly; SameSite=Strict; Max-Age=" + age + (secureCookie ? "; Secure" : "");
   const text = (value, limit) => typeof value === "string" ? value.trim().slice(0, limit) : "";
-  function image(value) {
+  function image(value, maxMb = 3) {
     const match = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value || "");
     if (!match) fail(422, "JPEG, PNG yoki WebP rasm tanlang.");
     const bytes = Buffer.from(match[2], "base64");
@@ -79,7 +85,7 @@ let queue = Promise.resolve();
       png: bytes.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")),
       webp: bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP"
     };
-    if (!valid[match[1]] || bytes.length > 3 * 1024 * 1024) fail(422, "Rasm yaroqsiz yoki 3 MB dan katta.");
+    if (!valid[match[1]] || bytes.length > maxMb * 1024 * 1024) fail(422, "Rasm yaroqsiz yoki " + maxMb + " MB dan katta.");
     return value;
   }
   async function body(req) {
@@ -106,6 +112,7 @@ function saveProject(next,data,remove) {
   }));
   function photo(value) {
     if (typeof value === "string" && value.startsWith("data:")) return image(value);
+    if (old && typeof value === "string" && publicUrl && value.startsWith(publicUrl + "/media/")) value = value.slice(publicUrl.length);
     if (old && typeof value === "string" && /^\/media\/project\/[\w-]+\/(?:cover|\d+)$/.test(value)) {
       const [, , , projectId,key] = value.split("/");
       const existing = key === "cover" ? old.cover : old.photos[Number(key)];
@@ -117,6 +124,42 @@ function saveProject(next,data,remove) {
   const project = {id:old?.id || crypto.randomUUID(),translations,order:Math.max(0,Math.min(9999,Number.parseInt(data.order,10)||0)),published:data.published===true,cover:data.cover?photo(data.cover):null,photos:data.photos.map(photo)};
   if (old) next.projects[next.projects.indexOf(old)] = project;
   else next.projects.push(project);
+}
+function savePartner(next,data,remove) {
+  const id = text(data.id,64);
+  const old = next.partners.find(partner => partner.id === id);
+  if ((id || remove) && !old) fail(404,"Hamkor topilmadi.");
+  if (remove) { next.partners = next.partners.filter(partner => partner.id !== id); return; }
+  if (!old && next.partners.length >= 100) fail(422,"Hamkorlar soni 100 tadan oshmasin.");
+  const name = text(data.name,120);
+  if (!name) fail(422,"Hamkor nomini kiriting.");
+  // Sayt havolasi ixtiyoriy. "example.com" -> "https://example.com/"; faqat http(s), login/parolsiz.
+  let url = text(data.url,500);
+  if (url) {
+    if (!/^https?:\/\//i.test(url)) url = "https://" + url.replace(/^\/+/,"");
+    let parsed = null;
+    try { parsed = new URL(url); } catch {}
+    if (!parsed || !["http:","https:"].includes(parsed.protocol) || parsed.username || parsed.password ||
+      !/^[^.]+(?:\.[^.]+)+$/.test(parsed.hostname) || parsed.href.length > 600) fail(422,"Sayt havolasi yaroqsiz.");
+    url = parsed.href;
+  }
+  // Logo ixtiyoriy: yangi rasm (data:), eski logoning /media manzili (o'zgarmagan) yoki bo'sh (o'chirish).
+  let logo = null, logoVersion = null;
+  if (typeof data.logo === "string" && data.logo.startsWith("data:")) {
+    logo = image(data.logo,1);
+    logoVersion = crypto.randomBytes(6).toString("hex");
+  } else if (data.logo) {
+    let value = String(data.logo).split("?")[0];
+    if (publicUrl && value.startsWith(publicUrl + "/media/")) value = value.slice(publicUrl.length);
+    if (!old?.logo || value !== "/media/partner/" + old.id) fail(422,"Logo yaroqsiz.");
+    logo = old.logo;
+    logoVersion = old.logoVersion;
+  }
+  const translations = Object.fromEntries(["uz","ru","tr","en","de"].map(lang => [lang,{description:text(data.translations?.[lang]?.description,1000)}]));
+  const partner = {id:old?.id || crypto.randomUUID(),name,url,logo,logoVersion,translations,order:Math.max(0,Math.min(9999,Number.parseInt(data.order,10)||0)),published:data.published===true};
+  if (old) next.partners[next.partners.indexOf(old)] = partner;
+  else next.partners.push(partner);
+  return partner.id;
 }
 function saveOffices(next,data) {
   if (!Array.isArray(data.offices) || data.offices.length>40) fail(422,"Filiallar ro‘yxatini tekshiring.");
@@ -144,12 +187,14 @@ function renderPublishedProjects(html,projects,lang) {
   });
   return html.replace('<div id="landscape-projects"></div>','<div id="landscape-projects">'+cards.join("")+'</div>');
 }
-  const publicProjects = (admin = false) => state.projects.filter(p => admin || p.published).sort((a,b)=>a.order-b.order).map(p => ({...p,cover:p.cover ? "/media/project/"+p.id+"/cover" : null,photos:p.photos.map((_,i)=>"/media/project/"+p.id+"/"+i)}));
+  const publicProjects = (admin = false) => state.projects.filter(p => admin || p.published).sort((a,b)=>a.order-b.order).map(p => ({...p,cover:p.cover ? mediaUrl("/media/project/"+p.id+"/cover") : null,photos:p.photos.map((_,i)=>mediaUrl("/media/project/"+p.id+"/"+i))}));
   const draftProductIds = new Set(["a167cfef-8ba3-4abe-85eb-8a8f601566a0","61917114-fe10-404d-8dfc-acd4d2bd3156","68b6df90-a1f5-4589-a107-a4f83cd48be6","26bfe233-2c38-46c4-9b8d-40547b196f48","a603d81a-beb5-411e-80dc-b56b157233ed","9ea81c23-4d4b-4d99-bf46-ee42168fa44e"]);
   const isPlaceholderProduct = p => p.published === false || (draftProductIds.has(p.id) && p.published !== true);
-  const productForApi = p => ({ ...p, image: p.image.startsWith("data:") ? "/media/product/" + p.id : p.image });
+  const productForApi = p => ({ ...p, image: p.image.startsWith("data:") ? mediaUrl("/media/product/" + p.id) : p.image });
   const publicProducts = () => state.products.filter(p => !isPlaceholderProduct(p)).map(productForApi);
-  const publicMedia = () => Object.fromEntries(Object.keys(state.media).map(key => [key, "/media/site/" + encodeURIComponent(key)]));
+  const partnerForApi = ({logo,logoVersion,...partner}) => ({...partner,logo:logo ? mediaUrl("/media/partner/"+partner.id+"?v="+logoVersion) : null});
+  const publicPartners = (admin = false) => state.partners.filter(p => admin || p.published).sort((a,b)=>a.order-b.order || a.name.localeCompare(b.name)).map(partnerForApi);
+  const publicMedia = () => Object.fromEntries(Object.keys(state.media).map(key => [key, mediaUrl("/media/site/" + encodeURIComponent(key))]));
 
   const server = http.createServer(async (req, res) => {
     try {
@@ -157,15 +202,26 @@ function renderPublishedProjects(html,projects,lang) {
       const route = decodeURIComponent(url.pathname);
       const method = req.method;
       const token = /(?:^|;\s*)kc_session=([a-f0-9]+)/.exec(req.headers.cookie || "")?.[1];
-      if (method !== "GET" && method !== "HEAD" && req.headers.origin) {
+      const allowedOrigin = corsOrigins.has(req.headers.origin);
+      if (allowedOrigin) {
+        res.setHeader("Access-Control-Allow-Origin", req.headers.origin);
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+      }
+      if (corsOrigins.size) res.setHeader("Vary", "Origin");
+      if (method === "OPTIONS") {
+        if (!allowedOrigin) fail(403, "So‘rov manzili mos kelmadi.");
+        return send(res, 204, undefined, { "Access-Control-Allow-Methods": "GET, POST, DELETE", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" });
+      }
+      if (method !== "GET" && method !== "HEAD" && req.headers.origin && !allowedOrigin) {
         const origin = new URL(req.headers.origin);
         if (origin.host !== req.headers.host || !["http:", "https:"].includes(origin.protocol)) fail(403, "So‘rov manzili mos kelmadi.");
       }
+      if (route === "/health" && (method === "GET" || method === "HEAD")) return json(res, 200, { ok: true });
       if (route === "/api/login" && method === "POST") {
         const now = Date.now();
         for (const [key, value] of attempts) if (value.until < now) attempts.delete(key);
         for (const [key, until] of sessions) if (until < now) sessions.delete(key);
-        const key = req.socket.remoteAddress;
+        const key = (trustProxy && req.headers["x-real-ip"]) || req.socket.remoteAddress;
         const entry = attempts.get(key) || { count: 0, until: now + 15 * 60e3 };
         if (entry.count >= 8) fail(429, "Urinishlar ko‘paydi. 15 daqiqadan so‘ng urinib ko‘ring.");
         const data = await body(req);
@@ -182,6 +238,7 @@ function renderPublishedProjects(html,projects,lang) {
         return json(res, 200, { ok: true }, { "Set-Cookie": cookie(next, maxAge / 1000) });
       }
       if (method === "GET" && route === "/api/projects") return json(res,200,publicProjects());
+      if (method === "GET" && route === "/api/partners") return json(res,200,publicPartners());
       if (method === "GET" && route === "/api/catalog") return json(res, 200, publicProducts());
       if (method === "GET" && route === "/content.js") {
         const data = { categoryIds: state.categoryIds, categories: state.categories, translations: state.translations, media: publicMedia(), links: state.links, hidden: state.hidden, offices: state.offices };
@@ -190,16 +247,20 @@ function renderPublishedProjects(html,projects,lang) {
       if (method === "GET" && route.startsWith("/media/")) {
         const [, , kind, ...parts] = route.split("/");
         const key = parts.join("/");
+        const isAdmin = Boolean(token && sessions.get(token) > Date.now());
+        let cacheable = false;
         const value = kind === "product" ? state.products.find(p => p.id === key)?.image :
-          kind === "site" && Object.hasOwn(state.media, key) ? state.media[key] : kind === "project" ? (() => { const [id,slot] = parts; const p = state.projects.find(project => project.id === id); if (!p || (!p.published && !(token && sessions.get(token) > Date.now()))) return null; return slot === "cover" ? p.cover : /^\d+$/.test(slot) ? p.photos[Number(slot)] : null; })() : null;
+          kind === "site" && Object.hasOwn(state.media, key) ? state.media[key] : kind === "project" ? (() => { const [id,slot] = parts; const p = state.projects.find(project => project.id === id); if (!p || (!p.published && !isAdmin)) return null; return slot === "cover" ? p.cover : /^\d+$/.test(slot) ? p.photos[Number(slot)] : null; })() :
+          kind === "partner" ? (() => { const p = state.partners.find(partner => partner.id === key); if (!p || (!p.published && !isAdmin)) return null; cacheable = p.published && url.searchParams.get("v") === p.logoVersion; return p.logo; })() : null;
         const match = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(value || "");
         if (!match) fail(404, "Rasm topilmadi.");
-        return send(res, 200, Buffer.from(match[2], "base64"), { "Content-Type": match[1] });
+        // Hamkor logosi manzilida versiya (?v=) bor: logo almashsa manzil ham o'zgaradi, shuning uchun uzoq kesh xavfsiz.
+        return send(res, 200, Buffer.from(match[2], "base64"), { "Content-Type": match[1], ...(cacheable ? { "Cache-Control": "public, max-age=31536000, immutable" } : {}) });
       }
       if (route.startsWith("/api/admin/")) {
         if (!(sessions.get(token) > Date.now())) fail(401, "Admin panelga kiring.");
         if (method === "GET" && route === "/api/admin/state") {
-          return json(res, 200, { ...state, products: state.products.map(productForApi), projects:publicProjects(true), media: publicMedia() });
+          return json(res, 200, { ...state, products: state.products.map(productForApi), projects:publicProjects(true), partners:publicPartners(true), media: publicMedia() });
         }
         if (method === "POST" && route === "/api/admin/logout") {
           sessions.delete(token);
@@ -244,6 +305,8 @@ function renderPublishedProjects(html,projects,lang) {
           await update(next => {
             if (data.kind === "project" || data.kind === "delete-project") {
               saveProject(next,data,data.kind === "delete-project");
+            } else if (data.kind === "partner" || data.kind === "delete-partner") {
+              savePartner(next,data,data.kind === "delete-partner");
             } else if(data.kind === "offices") {
               saveOffices(next,data);
             } else if (data.kind === "category") {
@@ -272,7 +335,7 @@ function renderPublishedProjects(html,projects,lang) {
               ).slice(0, 100).map(([k, v]) => [k, v.slice(0, 1000)]));
             } else if (data.kind === "hidden") {
               next.hidden = (Array.isArray(data.values) ? data.values : []).filter(x =>
-                ["hero", "about", "band", "directions", "catalog", "geo", "production", "gallery", "offices", "contact"].includes(x));
+                ["hero", "about", "band", "directions", "catalog", "landscape", "geo", "production", "partners", "gallery", "offices", "contact"].includes(x));
             } else fail(422, "Sozlama yaroqsiz.");
           });
           return json(res, 200, { ok: true });

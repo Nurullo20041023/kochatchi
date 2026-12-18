@@ -90,6 +90,7 @@
       <details class="nav-popup" data-menu="directions"><summary data-i18n="nav.directions"></summary><div class="nav-popup__items"></div></details>
       <a href="#geo" data-i18n="nav.geo"></a>
       <a href="#production" data-i18n="nav.production"></a>
+      <a href="#partners" data-i18n="nav.partners" hidden></a>
       <a href="#offices" data-i18n="nav.offices"></a>
       <details class="nav-popup" data-menu="contact"><summary data-i18n="nav.contact"></summary><div class="nav-popup__items"></div></details>
     </nav>
@@ -293,6 +294,18 @@
       </div>
     </section>
 
+    <!-- PARTNERS (admin: Hamkorlar; hamkor bo'lmasa yashirin turadi) -->
+    <section class="partners section" id="partners" hidden>
+      <div class="container">
+        <div class="sec-head partners__head">
+          <p class="label" data-i18n="partners.label"></p>
+          <h2 class="h2" data-i18n="partners.title"></h2>
+          <p class="partners__intro" data-i18n="partners.intro"></p>
+        </div>
+        <div class="partners__grid" id="partners-grid"></div>
+      </div>
+    </section>
+
     <!-- GALLERY -->
     <section class="gallery section">
       <div class="container">
@@ -382,11 +395,13 @@
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/api-config.js"></script>
   <script src="/content.js"></script>
   <script src="assets/js/content.js"></script>
   <script src="assets/js/offices.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/catalog.js"></script>
   <script src="assets/js/landscape.js"></script>
+  <script src="assets/js/partners.js"></script>
 </body>
 </html>
